@@ -1,10 +1,12 @@
 from flask import Flask, render_template, request, redirect, url_for, session, jsonify
 import sqlite3
+import os
 
 app = Flask(__name__)
 app.secret_key = 'student_planner_secret_key_123'
 
-DB_FILE = 'database.db'
+# Vercel requires write operations to happen strictly inside the '/tmp' directory
+DB_FILE = '/tmp/database.db'
 
 # ---------------- STORAGE (In-Memory for Demo) ----------------
 tasks_list = []
@@ -18,7 +20,7 @@ def get_db():
     return conn
 
 def init_db():
-    """Database tables create karne ke liye initialization function"""
+    """Database tables creation function that works seamlessly on Vercel"""
     db = get_db()
     db.execute('''
         CREATE TABLE IF NOT EXISTS contact_messages (
@@ -31,6 +33,10 @@ def init_db():
     ''')
     db.commit()
     db.close()
+
+# CRUCIAL FOR VERCEL: Automatically initialize the database on bootup outside the __main__ block
+if not os.path.exists(DB_FILE):
+    init_db()
 
 # ---------------- HOME ----------------
 @app.route('/')
@@ -147,14 +153,15 @@ def profile():
     return render_template('profile.html')
 
 #-------------------feedback---------------------
-
 @app.route('/feedback')
 def feedback():
     return render_template('feedback.html')
+
 #--------------learn-----------------
 @app.route('/learn')
 def learn_and_earn():
     return render_template('learn.html')
+
 #-----------about-------------
 @app.route('/about')
 def about_us():
@@ -166,7 +173,6 @@ def logout():
     session.clear()
     return redirect(url_for('home'))
 
-# ---------------- RUN ----------------
+# ---------------- RUN LOCAL TESTING ----------------
 if __name__ == '__main__':
-    init_db()
     app.run(debug=True)
