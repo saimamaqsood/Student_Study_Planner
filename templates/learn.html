@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn & Earn – Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2.0">
+</head>
+<body class="dashboard-body">
+
+    <div class="navbar">
+        <div class="navbar-brand">
+            <h2>🎓 Student Study Planner</h2>
+        </div>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/feedback">Feedback</a>
+            <a href="/learn" class="active-link">🧠 Learn & Earn</a>
+            <a href="/profile">👤 Profile</a>
+            <a href="/about">About Us</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="profile-page-wrapper">
+        <div class="profile-container" style="max-width: 650px;">
+            <div class="profile-card" id="quiz-app">
+
+                <div class="coin-bar">
+                    <span class="coin-bar-label">💰 Earned Balance</span>
+                    <span id="coin-balance" class="coin-bar-value">0 Coins</span>
+                </div>
+
+                <div id="screen-topic" class="quiz-screen active">
+                    <h2 class="quiz-main-title">🧠 Learn &amp; Earn</h2>
+                    <p class="quiz-main-sub">Pick any topic — AI will generate custom questions just for you. Get <span class="gold">+10 Coins</span> per correct answer!</p>
+
+                    <div class="topic-grid">
+                        <div class="topic-chip" data-topic="Python Programming" onclick="selectTopic(this)">
+                            <span class="chip-icon">🐍</span><span class="chip-label">Python</span>
+                        </div>
+                        <div class="topic-chip" data-topic="World History" onclick="selectTopic(this)">
+                            <span class="chip-icon">🌍</span><span class="chip-label">History</span>
+                        </div>
+                        <div class="topic-chip" data-topic="Mathematics" onclick="selectTopic(this)">
+                            <span class="chip-icon">📐</span><span class="chip-label">Maths</span>
+                        </div>
+                        <div class="topic-chip" data-topic="Biology" onclick="selectTopic(this)">
+                            <span class="chip-icon">🧬</span><span class="chip-label">Biology</span>
+                        </div>
+                        <div class="topic-chip" data-topic="Physics" onclick="selectTopic(this)">
+                            <span class="chip-icon">⚛️</span><span class="chip-label">Physics</span>
+                        </div>
+                        <div class="topic-chip" data-topic="Geography" onclick="selectTopic(this)">
+                            <span class="chip-icon">🗺️</span><span class="chip-label">Geography</span>
+                        </div>
+                        <div class="topic-chip" data-topic="Computer Science" onclick="selectTopic(this)">
+                            <span class="chip-icon">💻</span><span class="chip-label">Computer Sci</span>
+                        </div>
+                        <div class="topic-chip" data-topic="Chemistry" onclick="selectTopic(this)">
+                            <span class="chip-icon">🧪</span><span class="chip-label">Chemistry</span>
+                        </div>
+                        <div class="topic-chip" data-topic="Islamic Studies" onclick="selectTopic(this)">
+                            <span class="chip-icon">🕌</span><span class="chip-label">Islamic Studies</span>
+                        </div>
+                        <div class="topic-chip" data-topic="Pakistan Studies" onclick="selectTopic(this)">
+                            <span class="chip-icon">🇵🇰</span><span class="chip-label">Pakistan Studies</span>
+                        </div>
+                        <div class="topic-chip" data-topic="English Grammar" onclick="selectTopic(this)">
+                            <span class="chip-icon">✍️</span><span class="chip-label">English</span>
+                        </div>
+                        <div class="topic-chip" data-topic="Artificial Intelligence" onclick="selectTopic(this)">
+                            <span class="chip-icon">🤖</span><span class="chip-label">AI</span>
+                        </div>
+                    </div>
+
+                    <p class="or-divider">— or type your own topic —</p>
+                    <div class="custom-input-row">
+                        <input type="text" id="custom-topic" placeholder="e.g. 20 hard questions about Space Exploration..." oninput="onCustomInput()" onkeydown="if(event.key==='Enter') startQuiz()" />
+                    </div>
+
+                    <p class="or-divider">— select configuration size —</p>
+                    <div class="custom-input-row" style="margin-bottom: 20px;">
+                        <select id="quiz-length" style="width: 100%; padding: 14px; border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 14px; border: 1px solid #dcdcdc; background-color: #fff; cursor: pointer;">
+                            <option value="5">5 Practice Questions</option>
+                            <option value="10">10 Standard Questions</option>
+                            <option value="20" selected>20 Comprehensive Questions (Difficult)</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-start" id="btn-start" disabled onclick="startQuiz()">
+                        Choose a topic first
+                    </button>
+                </div>
+
+                <div id="screen-loading" class="quiz-screen">
+                    <div class="loading-box">
+                        <div class="loader-ring"></div>
+                        <div class="loading-topic" id="loading-topic-name">Loading...</div>
+                        <div class="loading-sub">AI is generating your quiz questions...</div>
+                        <div class="loading-dots"><span></span><span></span><span></span></div>
+                    </div>
+                </div>
+
+                <div id="screen-quiz" class="quiz-screen">
+                    <div class="prog-bar-wrap">
+                        <div class="prog-bar-fill" id="prog-fill"></div>
+                    </div>
+                    <div class="quiz-meta-row">
+                        <span class="quiz-topic-tag" id="quiz-topic-tag">Topic</span>
+                        <span class="quiz-q-counter" id="quiz-q-counter">Q 1 / 5</span>
+                        <span class="quiz-coin-live" id="quiz-coin-live">🪙 0</span>
+                    </div>
+                    <div class="q-text" id="q-text">Loading question...</div>
+                    <div class="opts-list" id="opts-list"></div>
+                    <div class="feedback-bar" id="feedback-bar" style="display:none;"></div>
+                    <button class="btn-next" id="btn-next" style="display:none;" onclick="nextQuestion()">
+                        Next Question →
+                    </button>
+                </div>
+
+                <div id="screen-result" class="quiz-screen">
+                    <div class="result-trophy" id="result-trophy">🏆</div>
+                    <div class="result-grade-badge" id="result-grade">A</div>
+                    <h2 class="result-heading" id="result-heading">Quiz Complete!</h2>
+                    <p class="result-message" id="result-message">Great job!</p>
+
+                    <div class="result-stats-grid">
+                        <div class="result-stat">
+                            <span class="stat-label">✅ Correct</span>
+                            <span class="stat-num green" id="res-correct">0</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="stat-label">❌ Wrong</span>
+                            <span class="stat-num red" id="res-wrong">0</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="stat-label">🪙 Coins</span>
+                            <span class="stat-num gold" id="res-coins">+0</span>
+                        </div>
+                    </div>
+
+                    <div class="score-bar-section">
+                        <div class="score-bar-labels">
+                            <span>Your Score</span>
+                            <span id="score-pct-label">0%</span>
+                        </div>
+                        <div class="score-bar-track">
+                            <div class="score-bar-fill" id="score-bar-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <button class="btn-action-primary" onclick="goHome()">🔁 New Topic</button>
+                        <button class="btn-action-secondary" onclick="retryQuiz()">↩ Retry Same</button>
+                    </div>
+
+                    <div class="review-section" id="review-section">
+                        <h3 class="review-heading">📋 Answer Review</h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}?v=2.0"></script>
+</body>
+</html>

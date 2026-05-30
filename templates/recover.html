@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Recovery</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="auth-box">
+
+    <h2>Password Recovery</h2>
+
+    <p>Enter your email to reset password</p>
+
+    <form method="POST">
+
+        <input type="email" name="email" placeholder="Enter Email" required>
+
+        <button type="submit">Send Link</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

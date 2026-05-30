@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tasks – Student Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+ 
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<div class="navbar">
+    <div class="navbar-brand">
+        <!-- Flask: <img src="{{ url_for('static', filename='image.png') }}" style="height:49px;border-radius:8px;"> -->
+        <div class="logo-fallback">📚</div>
+        <h2>Student Study Planner</h2>
+    </div>
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/login">Login</a>
+        <a href="/contact">Contact</a>
+        <a href="/admin">Admin</a>
+        <a href="/profile">Profile</a>
+        <a href="/logout">Logout</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn">☰</button>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="popup" id="popup">
+    <div class="popup-header">
+        <span>📋 Menu</span>
+        <button class="close-btn" id="closeBtn">&times;</button>
+    </div>
+    <nav class="popup-links">
+        <a href="/recover">    <span class="icon">🔑</span> Password Recovery</a>
+        <a href="/dashboard">  <span class="icon">📊</span> Dashboard</a>
+        <a href="/tasks">      <span class="icon">✅</span> Tasks</a>
+        <a href="/exam">       <span class="icon">📝</span> Exam</a>
+        <a href="/assignments"><span class="icon">📁</span> Assignments</a>
+        <a href="/reminder">   <span class="icon">🔔</span> Reminder</a>
+        <a href="/feedback">   <span class="icon">💬</span> Feedback</a>
+    </nav>
+</div>
+
+<!-- ══ PAGE ══ -->
+<div class="page">
+    <div class="page-header">
+        <div class="badge">✅ Tasks</div>
+        <h1>My <span>Tasks</span></h1>
+        <p>Add, organise, prioritise and complete your daily tasks — saved in your browser.</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-label">📋 Total</div></div>
+        <div class="stat-card"><div class="stat-num" id="statToday">0</div><div class="stat-label">📅 Today</div></div>
+        <div class="stat-card"><div class="stat-num" id="statOverdue">0</div><div class="stat-label">🔴 Overdue</div></div>
+        <div class="stat-card"><div class="stat-num" id="statDone">0</div><div class="stat-label">✅ Done</div></div>
+        <div class="stat-card"><div class="stat-num" id="statHigh">0</div><div class="stat-label">🔥 High Priority</div></div>
+    </div>
+
+    <div class="progress-wrap">
+        <div class="progress-label"><span>Progress</span><span id="progressText">0 of 0 done</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+
+    <div class="quick-add">
+        <input type="text" id="quickTitle" placeholder="⚡ Quick add a task and press Enter...">
+        <select id="quickPriority">
+            <option value="High">🔴 High</option>
+            <option value="Medium" selected>🟡 Medium</option>
+            <option value="Low">🟢 Low</option>
+        </select>
+        <button class="btn-quick-add" onclick="quickAdd()">＋ Add</button>
+    </div>
+
+    <div class="toolbar">
+        <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search tasks...">
+        </div>
+        <select class="filter-select" id="filterStatus">
+            <option value="all">All Tasks</option>
+            <option value="active">Active</option>
+            <option value="done">Completed</option>
+            <option value="overdue">Overdue</option>
+        </select>
+        <select class="filter-select" id="filterPriority">
+            <option value="all">All Priorities</option>
+            <option value="High">🔴 High</option>
+            <option value="Medium">🟡 Medium</option>
+            <option value="Low">🟢 Low</option>
+        </select>
+        <button class="btn-quick-add" onclick="openModal()" style="background:rgba(255,255,255,0.12);box-shadow:none;border:1px solid rgba(255,255,255,0.25);">⚙️ Detailed Add</button>
+    </div>
+
+    <div class="cat-pills" id="catPills"></div>
+    <div id="taskContainer"></div>
+
+    <div class="bottom-actions">
+        <a href="/dashboard" class="btn btn-blue">← Dashboard</a>
+        <button class="btn btn-ghost" onclick="openModal()">⚙️ Detailed Add</button>
+        <button class="btn btn-ghost" onclick="markAllDone()">✅ Mark All Done</button>
+        <button class="btn btn-danger" onclick="clearDone()">🗑️ Clear Completed</button>
+    </div>
+</div>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <h2 id="modalTitle">Add <span>Task</span></h2>
+        <div class="form-group">
+            <label>Task Title *</label>
+            <input type="text" id="fTitle" placeholder="e.g. Study Python Functions">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Category</label>
+                <input type="text" id="fCategory" placeholder="e.g. Study, ICT, Math">
+            </div>
+            <div class="form-group">
+                <label>Due Date</label>
+                <input type="date" id="fDue">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Priority</label>
+                <select id="fPriority">
+                    <option value="High">🔴 High</option>
+                    <option value="Medium" selected>🟡 Medium</option>
+                    <option value="Low">🟢 Low</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Status</label>
+                <select id="fStatus">
+                    <option value="active" selected>🔵 Active</option>
+                    <option value="done">✅ Done</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Notes (optional)</label>
+            <textarea id="fNotes" placeholder="Any extra details..."></textarea>
+        </div>
+        <div class="modal-buttons">
+            <button class="btn-save" onclick="saveTask()">💾 Save Task</button>
+            <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/static/script.js"></script>
+</body>
+</html>

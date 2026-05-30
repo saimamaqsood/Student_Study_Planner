@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Task Management</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Task Management</h1>
+
+    <form method="POST">
+
+        <input type="text" name="subject" placeholder="Subject Name" required>
+
+        <input type="text" name="task" placeholder="Daily Task" required>
+
+        <input type="date" name="deadline" required>
+
+        <input type="text" name="status" placeholder="Complete / Pending" required>
+
+        <button type="submit">Add Task</button>
+
+    </form>
+
+    <h2>Task List</h2>
+
+    {% for task in tasks %}
+
+    <div class="card">
+
+        <p><b>Subject:</b> {{ task.subject }}</p>
+        <p><b>Task:</b> {{ task.task }}</p>
+        <p><b>Deadline:</b> {{ task.deadline }}</p>
+        <p><b>Status:</b> {{ task.status }}</p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+<button onclick="window.location.href='/exam-schedule'">
+    Go to Exam Schedule
+</button>
+</button>
+</body>
+</html>

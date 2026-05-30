@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us – Student Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=3.0">
+</head>
+<body class="dashboard-body">
+
+    <div class="navbar">
+        <div class="navbar-brand">
+            <h2>🎓 Student Study Planner</h2>
+        </div>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/feedback">Feedback</a>
+            <a href="/learn">🧠 Learn & Earn</a>
+            <a href="/about" class="active-link">ℹ️ About Us</a>
+            <a href="/profile">👤 Profile</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="profile-page-wrapper" style="display: flex; justify-content: center; align-items: center; padding: 40px 20px;">
+        
+        <div class="profile-card" style="max-width: 650px; width: 100%; text-align: left !important; padding: 35px; background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);">
+            
+            <h2 class="form-title" style="text-align: center; margin-bottom: 8px; font-size: 26px; font-weight: 700; color: #ffffff;">ℹ️ About Our Platform</h2>
+            <p style="text-align: center; color: #60a5fa; margin-bottom: 30px; font-size: 14px; font-weight: 500;">Smart Academic Planning & Incentive-Based Learning</p>
+
+            <div style="margin-bottom: 25px;">
+                <h3 style="color: #ffffff; font-size: 16px; margin-bottom: 10px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                    🎯 Project Mission
+                </h3>
+                <p style="color: #cbd5e1; font-size: 13.5px; line-height: 1.6; margin: 0; background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05);">
+                    The <strong>Student Study Planner</strong> is designed to replace traditional chaotic schedules with a streamlined, interactive control center. It helps students track critical milestones while offering a gamified environment where continuous study yields measurable rewards.
+                </p>
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <h3 style="color: #ffffff; font-size: 16px; margin-bottom: 12px; font-weight: 600;">🛠️ Built-in Modules</h3>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div style="display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.02); padding: 10px 15px; border-radius: 8px; border-left: 4px solid #3b82f6;">
+                        <span style="font-size: 18px;">📊</span>
+                        <span style="color: #e2e8f0; font-size: 13px;"><strong>Unified Dashboard:</strong> Quick overview metrics for tasks, exam schedules, and pending items.</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.02); padding: 10px 15px; border-radius: 8px; border-left: 4px solid #fbbf24;">
+                        <span style="font-size: 18px;">🧠</span>
+                        <span style="color: #e2e8f0; font-size: 13px;"><strong>Learn & Earn (Quiz System):</strong> Evaluates Computer Science fundamentals and awards real-time study coins.</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.02); padding: 10px 15px; border-radius: 8px; border-left: 4px solid #10b981;">
+                        <span style="font-size: 18px;">💬</span>
+                        <span style="color: #e2e8f0; font-size: 13px;"><strong>Integrated Pipeline:</strong> Direct Contact Support and Student Feedback nodes connected seamlessly.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 25px;">
+                <h3 style="color: #ffffff; font-size: 16px; margin-bottom: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                    👥 Project Team Members (5)
+                </h3>
+                
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    
+                    <div style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(29, 78, 216, 0.05)); padding: 12px 18px; border-radius: 10px; border: 1px solid rgba(59, 130, 246, 0.25); display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span style="font-size: 18px;">👩‍💻</span>
+                            <span style="color: #ffffff; font-weight: 700; font-size: 14px;">Saima Bibi</span>
+                        </div>
+                        <span style="color: #60a5fa; font-size: 13px; font-family: 'Inter', sans-serif; font-weight: 600;">ID: 74 (Leader)</span>
+                    </div>
+
+                    <div style="background: rgba(255, 255, 255, 0.02); padding: 12px 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.05); display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span style="font-size: 18px;">✨</span>
+                            <span style="color: #ffffff; font-weight: 600; font-size: 14px;">Shanzay Asif</span>
+                        </div>
+                        <span style="color: #94a3b8; font-size: 13px; font-family: 'Inter', sans-serif;">ID: 81</span>
+                    </div>
+
+                    <div style="background: rgba(255, 255, 255, 0.02); padding: 12px 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.05); display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span style="font-size: 18px;">⭐</span>
+                            <span style="color: #ffffff; font-weight: 600; font-size: 14px;">Zeenat Fatima</span>
+                        </div>
+                        <span style="color: #94a3b8; font-size: 13px; font-family: 'Inter', sans-serif;">ID: 104</span>
+                    </div>
+
+                    <div style="background: rgba(255, 255, 255, 0.02); padding: 12px 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.05); display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span style="font-size: 18px;">🔮</span>
+                            <span style="color: #ffffff; font-weight: 600; font-size: 14px;">Manqoosh Fatima</span>
+                        </div>
+                        <span style="color: #94a3b8; font-size: 13px; font-family: 'Inter', sans-serif;">ID: 70</span>
+                    </div>
+
+                    <div style="background: rgba(255, 255, 255, 0.02); padding: 12px 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.05); display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span style="font-size: 18px;">💎</span>
+                            <span style="color: #ffffff; font-weight: 600; font-size: 14px;">Arooba Iqbal</span>
+                        </div>
+                        <span style="color: #94a3b8; font-size: 13px; font-family: 'Inter', sans-serif;">ID: 59</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

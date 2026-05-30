@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard – Student Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<div class="navbar">
+    <div class="navbar-brand">
+        <div class="logo-fallback">📚</div>
+        <h2>Student Study Planner</h2>
+    </div>
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/login">Login</a>
+        <a href="/contact">Contact</a>
+        <a href="/admin">Admin</a>
+        <a href="/profile">Profile</a>
+        <a href="/learn">learn</a>
+         <a href="/about>">about us</a>
+        <a href="/logout">Logout</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn">☰</button>
+</div>
+
+<!-- ══ OVERLAY ══ -->
+<div class="overlay" id="overlay"></div>
+
+<!-- ══ POPUP ══ -->
+<div class="popup" id="popup">
+    <div class="popup-header">
+        <span>📋 Menu</span>
+        <button class="close-btn" id="closeBtn">&times;</button>
+    </div>
+    <nav class="popup-links">
+        <a href="/recover">      <span class="icon">🔑</span> Password Recovery</a>
+        <a href="/dashboard">    <span class="icon">📊</span> Dashboard</a>
+        <a href="/tasks">        <span class="icon">✅</span> Tasks</a>
+        <a href="/exam">         <span class="icon">📝</span> Exam</a>
+        <a href="/assignments">  <span class="icon">📁</span> Assignments</a>
+        <a href="/reminder">     <span class="icon">🔔</span> Reminder</a>
+        <a href="/feedback">     <span class="icon">💬</span> Feedback</a>
+    </nav>
+</div>
+
+<!-- ══ DASHBOARD ══ -->
+<div class="dashboard">
+
+    <!-- Header -->
+    <div class="dash-header">
+        <div class="badge">📊 Dashboard</div>
+        <h1>Student <span>Dashboard</span></h1>
+        <h2>👋 Welcome back, Student!</h2>
+    </div>
+
+    <!-- Stats row — filled by JS -->
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-num" id="dStatTasks">0</div>
+            <div class="stat-label">📋 Today's Tasks</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num" id="dStatExams">0</div>
+            <div class="stat-label">📝 Upcoming Exams</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num" id="dStatAssign">0</div>
+            <div class="stat-label">📁 Pending Assignments</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num" id="dStatDone">0</div>
+            <div class="stat-label">✅ Tasks Done</div>
+        </div>
+    </div>
+
+    <!-- Boxes grid -->
+    <div class="box-grid">
+
+        <!-- Today's Tasks -->
+        <div class="box">
+            <div class="box-title">
+                <div class="box-icon">✅</div>
+                <h3>Today's Tasks</h3>
+            </div>
+            <ul id="dTaskList"><li style="opacity:0.5">No tasks for today.</li></ul>
+            <a href="/tasks" style="display:inline-block;margin-top:12px;">
+                <button class="btn btn-blue" style="font-size:13px;padding:7px 14px;">View All Tasks →</button>
+            </a>
+        </div>
+
+        <!-- Upcoming Exams -->
+        <div class="box">
+            <div class="box-title">
+                <div class="box-icon">📝</div>
+                <h3>Upcoming Exams</h3>
+            </div>
+            <ul id="dExamList"><li style="opacity:0.5">No upcoming exams.</li></ul>
+            <a href="/exam" style="display:inline-block;margin-top:12px;">
+                <button class="btn btn-blue" style="font-size:13px;padding:7px 14px;">View All Exams →</button>
+            </a>
+        </div>
+
+        <!-- Pending Assignments -->
+        <div class="box">
+            <div class="box-title">
+                <div class="box-icon">📁</div>
+                <h3>Pending Assignments</h3>
+            </div>
+            <ul id="dAssignList"><li style="opacity:0.5">No pending assignments.</li></ul>
+            <a href="/assignments" style="display:inline-block;margin-top:12px;">
+                <button class="btn btn-blue" style="font-size:13px;padding:7px 14px;">View All →</button>
+            </a>
+        </div>
+
+        <!-- Quick Access -->
+        <div class="box">
+            <div class="box-title">
+                <div class="box-icon">⚡</div>
+                <h3>Quick Access</h3>
+            </div>
+            <div class="quick-buttons">
+                <a href="/tasks">       <button class="btn btn-blue">✅ Tasks</button></a>
+                <a href="/assignments"> <button class="btn btn-blue">📁 Assignments</button></a>
+                <a href="/exam">        <button class="btn btn-blue">📝 Exams</button></a>
+                <a href="/logout">      <button class="btn btn-red">🚪 Logout</button></a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+
+
+</body>
+</html>

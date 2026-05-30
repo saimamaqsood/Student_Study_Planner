@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<div class="navbar">
+
+    <div class="navbar-brand">
+        
+        <div class="logo-fallback">📚</div>
+        <h2>Student Study Planner</h2>
+    </div>
+
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/login">Login</a>
+        <a href="/contact">Contact</a>
+        <a href="/admin">Admin</a>
+        <a href="/profile">Profile</a>
+         <a href="/about>">about us</a>
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+</div>
+
+<!-- ══ OVERLAY ══ -->
+<div class="overlay" id="overlay"></div>
+
+<!-- ══ SLIDE-IN POPUP ══ -->
+<div class="popup" id="popup">
+    <div class="popup-header">
+        <span>📋 Menu</span>
+        <button class="close-btn" id="closeBtn" aria-label="Close">&times;</button>
+    </div>
+    <nav class="popup-links">
+        <a href="/recover">     <span class="icon">🔑</span> Password Recovery</a>
+        <a href="/dashboard">   <span class="icon">📊</span> Dashboard</a>
+        <a href="/tasks">       <span class="icon">✅</span> Tasks</a>
+        <a href="/exam">        <span class="icon">📝</span> Exam</a>
+        <a href="/assignments">  <span class="icon">📁</span> Assignments</a>
+        <a href="/reminder">    <span class="icon">🔔</span> Reminder</a>
+        <a href="/feedback">    <span class="icon">💬</span> Feedback</a>
+    </nav>
+</div>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+    <div class="hero-badge">✨ Your Academic Command Center</div>
+    <h1>The Ultimate Student<br><span>Productivity Tool</span></h1>
+    <p>Manage your tasks, exams, assignments, reminders and academic progress — all in one powerful place.</p>
+    <div class="hero-buttons">
+        <button class="btn-primary" onclick="window.location.href='/login'">Get Started</button>
+        <button onclick="window.location.href='/about';" style="cursor: pointer; background: rgba(255, 255, 255, 0.1); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.4); padding: 12px 24px; font-size: 16px; font-weight: 600; border-radius: 8px; font-family: 'Sora', sans-serif; transition: all 0.3s ease; backdrop-filter: blur(4px); margin-left: 10px;">Learn More</button>
+</a>
+    </div>
+</div>
+
+<!-- ══ FEATURE CARDS ══ -->
+<div class="features">
+    <div class="card"><div class="card-icon">📝</div><h3>Exams</h3><p>Track upcoming exams and study schedules</p></div>
+    <div class="card"><div class="card-icon">✅</div><h3>Tasks</h3><p>Manage daily to-dos and priorities</p></div>
+    <div class="card"><div class="card-icon">📁</div><h3>Assignments</h3><p>Never miss a deadline again</p></div>
+    <div class="card"><div class="card-icon">🔔</div><h3>Reminders</h3><p>Smart alerts for important dates</p></div>
+    <div class="card"><div class="card-icon">📊</div><h3>Dashboard</h3><p>Your full academic overview at a glance</p></div>
+</div>
+
+</body>
+</html>

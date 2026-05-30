@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel – Student Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    
+</head>
+<body>
+
+<div class="navbar">
+    <div class="navbar-brand">
+        <div class="logo-fallback">🔐</div>
+        <h2>Admin Control Panel</h2>
+    </div>
+    <nav class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/admin" style="color: #ef4444; font-weight: bold;">🔑 Admin</a>
+        <a href="/profile">profile</a>
+         <a href="/about>">about us</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</div>
+
+<div class="dashboard" style="max-width: 1100px; margin: 40px auto; padding: 0 20px;">
+    
+    <div class="dash-header">
+        <div class="badge" style="background: rgba(239, 68, 68, 0.2); color: #f87171; border-color: #ef4444;">⚙️ Management</div>
+        <h1>Student Support <span>Messages</span></h1>
+        <h2>📬 Total Messages Received: {{ messages|length }}</h2>
+    </div>
+
+    {% if messages %}
+    <div style="overflow-x: auto;">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>👤 Name</th>
+                    <th>📧 Email</th>
+                    <th>💬 Message Description</th>
+                    <th>📅 Submitted At</th>
+                    <th>⚡ Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for msg in messages %}
+                <tr>
+                    <td><strong>#{{ msg.id }}</strong></td>
+                    <td style="color: #60a5fa; font-weight: 500;">{{ msg.name }}</td>
+                    <td><a href="mailto:{{ msg.email }}" style="color: #94a3b8; text-decoration: none;">{{ msg.email }}</a></td>
+                    <td style="max-width: 400px; word-wrap: break-word; color: #e2e8f0;">{{ msg.message }}</td>
+                    <td style="font-size: 13px; color: #94a3b8;">{{ msg.submitted_at }}</td>
+                    <td>
+                        <form action="{{ url_for('delete_message', msg_id=msg.id) }}" method="POST" onsubmit="return confirm('Kya aap waqai yeh message delete karna chahte hain?');">
+                            <button type="submit" class="btn-delete">🗑️ Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="box" style="text-align: center; padding: 40px; margin-top: 20px;">
+        <span style="font-size: 40px;">📭</span>
+        <h3 style="margin-top: 10px; opacity: 0.7;">Koi messages nahi hain!</h3>
+        <p style="opacity: 0.5; font-size: 14px;">Jab koi user contact form bharega, wo yahan show hoga.</p>
+    </div>
+    {% endif %}
+
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="/dashboard" class="btn btn-blue" style="padding: 10px 20px;">← Back to Student Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

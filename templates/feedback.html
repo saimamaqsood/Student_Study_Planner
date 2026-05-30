@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback – Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="navbar-brand">
+            <h2>🎓 Student Study Planner</h2>
+        </div>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/feedback" class="active-link">Feedback</a>
+            <a href="/contact">Contact</a>
+            <a href="/profile">👤 Profile</a>
+            <a href="about">about us</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="profile-container">
+        <div class="profile-card">
+            <h3 class="form-title">📝 Student Feedback & Suggestions</h3>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">Your thoughts help us build a better learning experience!</p>
+            
+            <form id="feedbackForm" class="edit-form">
+                
+                <div class="info-group">
+                    <label>⭐ Overall Feedback / Experience</label>
+                    <select id="feed-experience" required style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-family: 'Inter', sans-serif;">
+                        <option value="" disabled selected>Select your experience</option>
+                        <option value="Excellent">Excellent 😍</option>
+                        <option value="Very Good">Very Good 🙂</option>
+                        <option value="Good">Good 👍</option>
+                        <option value="Average">Average 😐</option>
+                        <option value="Poor">Needs Work ⚡</option>
+                    </select>
+                </div>
+
+                <div class="info-group">
+                    <label>💡 General Suggestions</label>
+                    <textarea id="feed-suggestions" rows="3" placeholder="What features or changes do you suggest?..." required></textarea>
+                </div>
+
+                <div class="info-group">
+                    <label>🚀 Improvement Ideas</label>
+                    <textarea id="feed-improvements" rows="3" placeholder="Any specific ideas to improve the planner?..." required></textarea>
+                </div>
+
+                <div class="btn-container">
+                    <button type="submit" class="btn btn-success" style="width: 100%;">🚀 Submit Feedback</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam Schedule – Student Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    
+</head>
+<body>
+
+<div class="navbar">
+    <div class="navbar-brand">
+        <div class="logo-fallback">📚</div>
+        <h2>Student Study Planner</h2>
+    </div>
+    <nav class="nav-links">
+        <a href="/">Home</a><a href="/login">Login</a><a href="/contact">Contact</a>
+        <a href="/admin">Admin</a><a href="/profile">Profile</a><a href="/logout">Logout</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn">☰</button>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="popup" id="popup">
+    <div class="popup-header"><span>📋 Menu</span><button class="close-btn" id="closeBtn">&times;</button></div>
+    <nav class="popup-links">
+        <a href="/recover">    <span class="icon">🔑</span> Password Recovery</a>
+        <a href="/dashboard">  <span class="icon">📊</span> Dashboard</a>
+        <a href="/tasks">      <span class="icon">✅</span> Tasks</a>
+        <a href="/exam">       <span class="icon">📝</span> Exam</a>
+        <a href="/assignments"><span class="icon">📁</span> Assignments</a>
+        <a href="/reminder">   <span class="icon">🔔</span> Reminder</a>
+        <a href="/feedback">   <span class="icon">💬</span> Feedback</a>
+    </nav>
+</div>
+
+<div class="page">
+    <div class="page-header">
+        <div class="badge">📝 Exams</div>
+        <h1>Exam <span>Schedule</span></h1>
+        <p>Apne exams add karo, track karo — sab browser mein save hota hai.</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-label">📝 Total</div></div>
+        <div class="stat-card"><div class="stat-num" id="statToday">0</div><div class="stat-label">⚡ Today</div></div>
+        <div class="stat-card"><div class="stat-num" id="statSoon">0</div><div class="stat-label">🔴 3 Din Mein</div></div>
+        <div class="stat-card"><div class="stat-num" id="statUpcoming">0</div><div class="stat-label">🟢 Upcoming</div></div>
+    </div>
+
+    <div class="next-exam-banner" id="nextExamBanner" style="display:none">
+        <div class="banner-icon">⏳</div>
+        <div class="banner-info">
+            <div class="banner-label">NEXT EXAM</div>
+            <div class="banner-title" id="nextExamTitle">—</div>
+            <div class="banner-sub"   id="nextExamSub">—</div>
+        </div>
+        <div class="countdown-box">
+            <div class="countdown-num" id="countdownNum">—</div>
+            <div class="countdown-sub" id="countdownSub">days left</div>
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search exams...">
+        </div>
+        <select class="filter-select" id="filterTime">
+            <option value="all">All Exams</option>
+            <option value="today">Today</option>
+            <option value="soon">Within 3 Days</option>
+            <option value="upcoming">Upcoming</option>
+            <option value="past">Past</option>
+        </select>
+        <button class="btn-add" onclick="openModal()">＋ Add Exam</button>
+    </div>
+
+    <div class="exam-grid" id="examGrid"></div>
+
+    <div class="bottom-actions">
+        <a href="/dashboard" class="btn btn-blue">← Dashboard</a>
+        <button class="btn btn-ghost"  onclick="openModal()">＋ Add Exam</button>
+        <button class="btn btn-danger" onclick="clearPast()">🗑 Clear Past Exams</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <h2 id="modalTitle">Add <span>Exam</span></h2>
+        <div class="form-group"><label>Subject Name *</label><input type="text" id="fSubject" placeholder="e.g. Programming Fundamentals"></div>
+        <div class="form-row">
+            <div class="form-group"><label>Exam Date *</label><input type="date" id="fDate"></div>
+            <div class="form-group"><label>Exam Time *</label><input type="time" id="fTime"></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>Venue / Room</label><input type="text" id="fVenue" placeholder="e.g. Hall A, Room 204"></div>
+            <div class="form-group"><label>Duration</label><input type="text" id="fDuration" placeholder="e.g. 2 hours"></div>
+        </div>
+        <div class="form-group"><label>Alert / Note</label><input type="text" id="fAlert" placeholder="e.g. Revise chapters 1-5"></div>
+        <div class="form-group"><label>Color Label</label>
+            <select id="fColor">
+                <option value="red">🔴 Red – High Priority</option>
+                <option value="yellow">🟡 Yellow – Medium</option>
+                <option value="green" selected>🟢 Green – Normal</option>
+                <option value="blue">🔵 Blue – Easy</option>
+                <option value="purple">🟣 Purple – Optional</option>
+            </select>
+        </div>
+        <div class="modal-buttons">
+            <button class="btn-save" onclick="saveExam()">💾 Save Exam</button>
+            <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/static/script.js"></script>
+</body>
+</html>
